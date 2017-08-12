@@ -1,6 +1,6 @@
 # Documentation
 
-[Script Reference](scripts)
+[Script Reference](Script Reference)
 
 [Endpoint Reference](endpoints)
 

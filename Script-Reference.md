@@ -12,18 +12,17 @@ Gives access to the information for the request.
 - **$request.contentLength** - Contains the number of bytes for the request payload. This only applies to POST requests.
 - **$request.URL** - Contains the full URL for the request. This will include any query parameters.
 - **$request.baseURL** - Contains the url for the request without any query parameters.
-
-## $payload
-The payload being sent in the request.
-
-- **$payload.get()** - Returns the payload for the request as a string.
-- **$payload.set()** - Sets the payload for the request. This is only useful when using a transformation script.
+- **$request.setBody(contents)** - Sets the request body to a given string. This is only useful for transform 
+scripts.
+- **$request.headers.get(name)** - Returns the header value for a given name.
+- **$request.headers.set(name)** - Sets the header value for a given name.
 
 ## Response
 The response given back from the request.
 
 - **$response.body** - Contains the response data as a string.
 - **$response.contentLength** - Contains the length, in bytes, of the response.
+- **$response.headers.get(name)** - Returns the header value for a given name.
 
 # Helper functions
 
@@ -42,7 +41,7 @@ $variables.set("name", json.data.name)
 ## Append a value to the request from a variable
 
 ```js
-json = JSON.parse($payload.get())
+json = JSON.parse($request.body)
 json.data.key_secret = $variables.get("secret")
-$payload.set(JSON.stringify(json)
+$request.setBody(JSON.stringify(json)
 ```

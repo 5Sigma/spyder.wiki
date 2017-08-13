@@ -2,5 +2,5 @@
 
 [Script Reference](Script-Reference)
 
-[Endpoint Reference](endpoints)
+[Endpoint Reference](Endpoint-Configuration-Reference)
 

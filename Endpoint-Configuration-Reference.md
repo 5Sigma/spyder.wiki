@@ -98,3 +98,63 @@ Scripts can be used to modify the request before it is sent to the server. This 
      }
 }
 ```
+
+# Variable expansion
+Variables defined in the global or local config can be used in the endpoint definition. They can be included in the url, request method, query params, or post data.
+
+```js
+{
+     "url": "http://$host/api/endpoint",
+     "method": "POST",
+     "data": {
+         "attributes": {
+              "name": "$name"
+         } 
+     }
+}
+```
+
+# Fake data generation
+Randomized fake data can be included in the url, query params, or post data using a `#{key}` value. This will be expanded to a specific type of string data based on the key passed.
+
+```js
+{
+     "url": "http://$host/api/endpoint",
+     "method": "POST",
+     "data": {
+         "attributes": {
+              "name": "#{fullName}",
+              "phone": "#{phone}",
+              "email": "#{email}",
+         } 
+     }
+}
+```
+Currently supported data keys are:
+
+- city
+- color
+- country
+- email
+- femaleFirstName
+- femaleFullName
+- maleFirstName
+- maleFullName
+- firstName
+- lastName
+- fullName
+- gender
+- hexColor
+- ip
+- industry
+- jobtitle
+- month
+- monthNum
+- monthShort
+- phone
+- product
+- productName
+- street
+- streetAddress
+- weekDay
+- zip
